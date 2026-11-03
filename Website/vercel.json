@@ -38,5 +38,6 @@
       ]
     }
   ],
-  "buildCommand": "node render-legal-pages.mjs"
+  "buildCommand": "node render-legal-pages.mjs",
+  "outputDirectory": "."
 }
