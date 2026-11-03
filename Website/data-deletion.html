@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Data Deletion Instructions - Tabs Session Saver</title>
-  <meta name="description" content="Data deletion instructions for Tabs Session Saver." />
+  <title>Tabs Session Saver Data Deletion</title>
+  <meta name="description" content="How to delete local sessions and request deletion of Cloud Sync or newsletter data." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#2563eb" />
   <link rel="canonical" href="https://tabsessionsaver.paoloronco.it/data-deletion" />
   <link rel="stylesheet" href="site.css" />
-  <script src="site.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -37,23 +36,37 @@
   </header>
 
   <main>
-    <section class="page-hero legal-hero">
-      <div class="page-hero-inner">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Legal center</p>
-        <h1>Privacy, terms, and data deletion.</h1>
-        <p>The documents below are rendered from the Markdown files shipped with this static site.</p>
-      </div>
-    </section>
+    <section class="page-hero legal-hero"><div class="page-hero-inner"><p class="eyebrow">Tabs Session Saver · Legal</p><h1>Tabs Session Saver Data Deletion</h1><p>How to delete local sessions and request deletion of Cloud Sync or newsletter data.</p></div></section>
 
     <section class="section legal-shell">
-      <div class="legal-tabs" role="tablist" aria-label="Legal documents">
-        <button type="button" role="tab" aria-selected="true" data-doc="privacy">Privacy</button>
-        <button type="button" role="tab" aria-selected="false" data-doc="terms">Terms</button>
-        <button type="button" role="tab" aria-selected="false" data-doc="oauth">OAuth</button>
-        <button type="button" role="tab" aria-selected="false" data-doc="deletion">Deletion</button>
-      </div>
-      <article id="legal-document" class="legal-document" tabindex="-1" aria-live="polite">
-        <p class="loading-state">Loading legal document...</p>
+      <nav class="legal-tabs" aria-label="Legal documents">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/oauth-disclosure">OAuth</a>
+        <a href="/data-deletion" aria-current="page">Deletion</a>
+      </nav>
+      <article id="legal-document" class="legal-document">
+<p>Last updated: July 2026</p>
+<p>Tabs Session Saver stores data locally by default. Optional Cloud Sync and newsletter signup may store limited data externally if enabled or submitted by the user.</p>
+<h2>Delete Local Extension Data</h2>
+<p>To delete locally stored sessions and preferences:</p>
+<ol><li>Open Chrome.</li><li>Go to <code>chrome://extensions</code>.</li><li>Find Tabs Session Saver.</li><li>Click &quot;Remove&quot;.</li></ol>
+<p>Uninstalling the Extension removes locally stored extension data from the browser profile.</p>
+<p>Users can also delete individual sessions directly inside the Extension.</p>
+<h2>Disable Cloud Sync</h2>
+<p>To stop syncing on a device:</p>
+<ol><li>Open Tabs Session Saver.</li><li>Open Settings.</li><li>Go to Cloud Sync.</li><li>Click &quot;Disable&quot;.</li></ol>
+<p>This disables Cloud Sync on that device. It does not necessarily delete previously synced data from the cloud backend.</p>
+<h2>Request Cloud Sync Data Deletion</h2>
+<p>To delete Cloud Sync data stored on the Tabs Session Saver backend, send a request to:</p>
+<p><a href="mailto:info@paoloronco.it">info@paoloronco.it</a></p>
+<p>Please include the Google account email used for Cloud Sync. We may ask for reasonable verification before deleting cloud data.</p>
+<h2>Request Newsletter Data Deletion</h2>
+<p>To delete newsletter subscription data, send a request to:</p>
+<p><a href="mailto:info@paoloronco.it">info@paoloronco.it</a></p>
+<p>Please include the email address used for newsletter signup.</p>
+<h2>Response Time</h2>
+<p>Deletion requests will be handled as soon as reasonably possible, subject to technical, security, and legal requirements.</p>
       </article>
     </section>
   </main>

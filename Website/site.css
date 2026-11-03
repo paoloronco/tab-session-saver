@@ -769,7 +769,10 @@ h3 {
   display: grid;
   gap: 8px;
 }
-.legal-tabs button {
+.legal-tabs :is(button, a) {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
   min-height: 46px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -780,7 +783,9 @@ h3 {
   padding: 0 14px;
   font-weight: 800;
 }
+.legal-tabs a[aria-current="page"],
 .legal-tabs button[aria-selected="true"],
+.legal-tabs a:hover,
 .legal-tabs button:hover {
   color: var(--blue-dark);
   background: var(--surface-blue);

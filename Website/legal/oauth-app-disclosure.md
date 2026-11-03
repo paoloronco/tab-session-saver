@@ -1,10 +1,12 @@
 # Google OAuth App Disclosure
 
-Use this text as a short disclosure/reference when configuring or reviewing the Google OAuth app for Tabs Session Saver.
+Tabs Session Saver uses Google Sign-In only for its optional Cloud Sync feature. This page explains what users authorize.
+
+Last updated: November 3, 2026
 
 ## App Name
 
-Tabs Session Saver Cloud Sync
+Tabs Session Saver
 
 ## App Purpose
 
@@ -34,7 +36,7 @@ If Cloud Sync is enabled, Tabs Session Saver may sync:
 
 Cloud Sync is optional. Users can keep all session data local by not enabling Cloud Sync.
 
-## Recommended App Domain URLs
+## Official Website and Policies
 
 Homepage:
 
