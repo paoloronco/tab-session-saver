@@ -9,7 +9,7 @@ function readWebsiteFile(filename) {
   return fs.readFileSync(path.join(websiteRoot, filename), 'utf8');
 }
 
-test('website provides physical pages and redirects for direct legal slugs', () => {
+test('direct legal routes serve pre-rendered documents and mark the active page', () => {
   const redirects = readWebsiteFile('_redirects');
   const routeFiles = {
     '/privacy': 'privacy.html',
@@ -22,8 +22,12 @@ test('website provides physical pages and redirects for direct legal slugs', () 
     const html = readWebsiteFile(filename);
     assert.match(redirects, new RegExp(`${route} /${filename} 200`));
     assert.match(html, new RegExp(`https://tabsessionsaver\\.paoloronco\\.it${route}`));
-    assert.match(html, /<article id="legal-document"/);
-    assert.match(html, /<script src="site\.js" defer><\/script>/);
+    assert.ok(html.includes(`href="${route}" aria-current="page"`));
+    const article = html.match(/<article id="legal-document"[^>]*>([\s\S]*?)<\/article>/);
+    assert.ok(article, filename);
+    assert.match(article[1], /<h2>[^<]+<\/h2>/, filename);
+    assert.match(article[1], /<p>[^<]+/, filename);
+    assert.doesNotMatch(html, /Loading legal document|<script src="site\.js"/, filename);
   }
 });
 
