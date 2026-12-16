@@ -25,6 +25,7 @@
 
     /* Chrome action popups cannot exceed 600px in height. */
     html {
+      font-size: 92%;
       width: 420px;
       min-width: 420px;
       max-width: 420px;
@@ -316,8 +317,8 @@
     }
 
     .app-icon {
-      width: 48px;
-      height: 48px;
+      width: 3rem;
+      height: 3rem;
       flex-shrink: 0;
       object-fit: contain;
       pointer-events: none;
@@ -338,8 +339,8 @@
       background: var(--surface);
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      height: 40px;
-      width: 40px;
+      height: 36px;
+      width: 36px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -353,8 +354,8 @@
     }
 
     .icon-button svg {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       stroke: var(--text-primary);
     }
 
@@ -367,9 +368,10 @@
     }
 
     .session-toolbar {
+      --toolbar-size: 40px;
       position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 44px 44px;
+      grid-template-columns: minmax(0, 1fr) repeat(2, var(--toolbar-size));
       gap: 0.55rem;
       margin-bottom: 1rem;
     }
@@ -377,8 +379,8 @@
     .primary-btn {
       width: auto;
       min-width: 0;
-      min-height: 44px;
-      padding: 0.75rem;
+      min-height: var(--toolbar-size);
+      padding: 0.65rem 0.4rem;
       border-radius: 12px;
       border: none;
       font-size: 0.95rem;
@@ -396,6 +398,7 @@
     }
 
     .folder-create-btn {
+      align-self: center;
       align-items: center;
       background: var(--surface);
       border: 1px solid var(--border-color);
@@ -403,11 +406,11 @@
       color: var(--accent-color);
       cursor: pointer;
       display: inline-flex;
-      height: 44px;
+      height: var(--toolbar-size);
       justify-content: center;
       padding: 0;
       transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-      width: 44px;
+      width: var(--toolbar-size);
     }
 
     .folder-create-btn:hover {
@@ -417,9 +420,9 @@
     }
 
     .folder-create-btn svg {
-      height: 21px;
+      height: 19px;
       stroke: currentColor;
-      width: 21px;
+      width: 19px;
     }
 
     .session-list {
@@ -445,7 +448,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      min-height: 36px;
+      min-height: 33px;
       padding: 0.2rem 0.45rem;
       cursor: pointer;
       color: var(--text-primary);
@@ -489,7 +492,7 @@
       padding: 0.12rem 0.5rem;
       color: var(--text-secondary);
       background: var(--surface);
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       font-weight: 600;
       white-space: nowrap;
     }
@@ -530,7 +533,7 @@
       font-weight: 800;
       gap: 0.65rem;
       list-style: none;
-      min-height: 38px;
+      min-height: 35px;
       padding: 0.35rem 0.45rem;
     }
 
@@ -555,8 +558,8 @@
     .session-folder-icon {
       color: var(--accent-color);
       flex: 0 0 auto;
-      height: 17px;
-      width: 17px;
+      height: 15px;
+      width: 15px;
     }
 
     .session-folder-title {
@@ -573,7 +576,7 @@
       border-radius: 999px;
       color: var(--text-secondary);
       flex: 0 0 auto;
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 0.12rem 0.5rem;
       white-space: nowrap;
@@ -616,7 +619,7 @@
 
     .session-category-tab {
       min-width: 0;
-      min-height: 36px;
+      min-height: 33px;
       border: 0;
       border-radius: 9px;
       background: transparent;
@@ -782,7 +785,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      line-height: 34px;
+      line-height: 30px;
     }
 
     .session-meta {
@@ -854,8 +857,9 @@
 
     .restore-window-btn {
       padding: 0.35rem 0.55rem;
-      font-size: 0.72rem;
-      white-space: nowrap;
+      font-size: 0.75rem;
+      flex-shrink: 1;
+      overflow-wrap: anywhere;
     }
 
     .menu-wrapper {
@@ -866,6 +870,8 @@
     }
 
     .menu-button {
+      min-width: 24px;
+      min-height: 24px;
       position: relative;
       background: transparent;
       border: none;
@@ -883,8 +889,8 @@
     }
 
     .menu-button svg {
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       /* Rely on currentColor so the dots follow .menu-button color */
       fill: currentColor;
     }
@@ -1030,7 +1036,8 @@
     }
 
     .add-item-actions button {
-      min-height: 38px;
+      font-size: 0.85rem;
+      min-height: 35px;
       padding: 0.55rem 0.8rem;
       border: 1px solid var(--border-color);
       border-radius: 10px;
@@ -1109,6 +1116,7 @@
 
     .preview-window-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
@@ -1131,7 +1139,7 @@
     .preview-window-actions {
       align-items: center;
       display: inline-flex;
-      flex: 0 0 auto;
+      margin-left: auto;
       gap: 0.35rem;
     }
 
@@ -1161,7 +1169,7 @@
       padding: 0.1rem 0.5rem;
       border: 1px solid var(--border-color);
       background: var(--surface);
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       color: var(--text-secondary);
       line-height: 1.35;
       white-space: nowrap;
@@ -1172,6 +1180,7 @@
     .preview-count-summary {
       justify-content: flex-start;
       margin-left: auto;
+      white-space: normal;
     }
 
     .preview-items {
@@ -1182,8 +1191,8 @@
     }
 
     .preview-favicon {
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       border-radius: 4px;
       background: var(--surface-alt);
       display: flex;
@@ -1200,7 +1209,7 @@
     }
 
     .preview-favicon.is-placeholder {
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       color: var(--text-secondary);
       line-height: 1;
     }
@@ -1227,8 +1236,8 @@
     }
 
     .group-color {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       border: 1px solid var(--border-color);
     }
@@ -1251,6 +1260,8 @@
     }
 
     .preview-remove-btn {
+      min-width: 24px;
+      min-height: 24px;
       margin-left: auto;
       background: transparent;
       border: none;
@@ -1306,7 +1317,7 @@
       border: 1px solid var(--border-color);
       background: var(--surface-alt);
       color: var(--text-secondary);
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1670,10 +1681,11 @@
 
     .session-search-toggle {
       position: absolute;
-      top: 0;
+      top: 50%;
+      translate: 0 -50%;
       right: 0;
-      width: 44px;
-      height: 44px;
+      width: var(--toolbar-size);
+      height: var(--toolbar-size);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1688,8 +1700,8 @@
     }
 
     .session-search-toggle svg {
-      width: 19px;
-      height: 19px;
+      width: 17px;
+      height: 17px;
       fill: none;
       stroke: currentColor;
       stroke-width: 1.8;
@@ -1729,8 +1741,8 @@
     }
 
     .session-search-close {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1963,7 +1975,7 @@
       gap: 0.2rem;
       margin-top: 0.8rem;
       color: var(--muted-color);
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       line-height: 1.35;
       text-align: center;
     }
