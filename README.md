@@ -27,6 +27,15 @@ Save, restore, and manage your Chrome tab sessions — stored locally, no accoun
   </a>
 </p>
 
+<p>
+  <a href="https://raw.githubusercontent.com/paoloronco/tab-session-saver/main/docs/media/tabs-session-saver.mp4">
+    <img src="./docs/media/tabs-session-saver.jpg" alt="Tabs Session Saver demo showing how to save open tabs" width="720" />
+  </a>
+  <br />
+  <a href="https://raw.githubusercontent.com/paoloronco/tab-session-saver/main/docs/media/tabs-session-saver.mp4"><strong>▶ Watch the 24-second demo</strong></a>
+  · MP4 · 1080p
+</p>
+
 </div>
 
 ---
