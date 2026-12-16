@@ -13,7 +13,7 @@ Save, restore, and manage your Chrome tab sessions — stored locally, no accoun
 </p>
 
 <p>
-  <img alt="Version" src="https://img.shields.io/badge/version-8.3.0-111827?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/version-8.4.0-111827?style=flat-square" />
   <img alt="Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-34A853?style=flat-square&logo=googlechrome&logoColor=white" />
   <img alt="License AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-F97316?style=flat-square" />
 </p>
@@ -170,6 +170,11 @@ tabs-session-saver/
 
 <details>
 <summary>View full changelog</summary>
+
+### 8.4.0
+
+- Smaller text and icons make the popup, settings and welcome page more compact.
+- Window controls wrap in narrow previews so the restore button stays clear of the tab count.
 
 ### 8.3.0
 
