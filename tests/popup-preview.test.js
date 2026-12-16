@@ -323,6 +323,11 @@ test('consecutive preview removals preserve the open card, focus, group membersh
   });
   vm.runInContext('latestSessionsRevision = 7', ctx);
   ctx.renderSessionList(stored);
+  const meta = list.querySelector('.session-meta');
+  const timestamp = meta.children[0].textContent;
+  assert.match(timestamp, /\d{4}.*\d+:\d{2}/);
+  const counts = () => meta.children[1].children.map(item => item.textContent);
+  assert.deepEqual(counts(), ['3 windows', '5 tabs', '1 group']);
   list.querySelector('.session-entry').eventListeners.get('click')({});
   const preview = list.querySelector('.preview-container');
   async function remove(selector, index) {
@@ -346,6 +351,8 @@ test('consecutive preview removals preserve the open card, focus, group membersh
   await remove('.preview-window-remove-btn', 1);
   assert.equal(reloads, 0);
   assert.ok(preview.classList.contains('is-open'));
+  assert.equal(meta.children[0].textContent, timestamp);
+  assert.deepEqual(counts(), ['1 window', '1 tab']);
   assert.equal(preview.querySelector('.preview-count-summary').textContent, '1 tab • 1 window');
   assert.equal(original.windows[0].tabs.length, 3);
   await remove('.preview-remove-btn', 0);

@@ -1556,16 +1556,6 @@ function addCustomUrlToSession(session, urlValue, options = {}) {
   return next;
 }
 
-function renderMetaSegments(container, segments) {
-  if (!container) return;
-  container.textContent = '';
-  segments.forEach((segment) => {
-    const chip = document.createElement('span');
-    chip.textContent = segment;
-    container.appendChild(chip);
-  });
-}
-
 function createMenuIcon() {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
@@ -1827,16 +1817,24 @@ function sanitizeWindowForClient(win) {
   };
 }
 
-function updateSessionLabelMeta(sessionPayload, label) {
-  const countInfo = describeSessionCounts(sessionPayload);
-  const { date: d, time: t } = formatTimestamp(sessionPayload.timestamp);
-  const strategy = sessionPayload.desktopStrategy || sessionPayload.metadata?.desktopStrategy;
-  const metaSegments = [d, t, countInfo.windowsLabel, countInfo.tabsLabel];
-  if (countInfo.groupsLabel) metaSegments.splice(3, 0, countInfo.groupsLabel);
-  if (strategy === 'workspace') metaSegments.push(getTranslation('desktop_scope_workspace'));
-  const metaEl = label?.querySelector?.('.session-meta');
-  renderMetaSegments(metaEl, metaSegments);
-  return countInfo;
+function renderSessionMeta(container, session, counts = describeSessionCounts(session)) {
+  const { date, time } = formatTimestamp(session.timestamp);
+  const timestamp = document.createElement('span');
+  timestamp.textContent = `${date} ${time}`;
+
+  const details = document.createElement('span');
+  details.className = 'session-counts';
+  const labels = [counts.windowsLabel, counts.tabsLabel];
+  if (counts.groupsLabel) labels.push(counts.groupsLabel);
+  if ((session.desktopStrategy || session.metadata?.desktopStrategy) === 'workspace') {
+    labels.push(getTranslation('desktop_scope_workspace'));
+  }
+  for (const text of labels) {
+    const item = document.createElement('span');
+    item.textContent = text;
+    details.appendChild(item);
+  }
+  container.replaceChildren(timestamp, details);
 }
 
 function createPreviewItem(tab, displayIndex, onRemove) {
@@ -3504,15 +3502,8 @@ document.addEventListener('DOMContentLoaded', () => {
             ? normalized.name.trim()
             : `${getTranslation('session_default_name')} ${index + 1}`;
 
-        const { date, time } = formatTimestamp(normalized.timestamp);
         const countInfo = describeSessionCounts(normalized);
         if (countInfo.tabsCount === 0 && countInfo.windowsCount === 0) return;
-        const strategy = normalized.desktopStrategy || normalized.metadata?.desktopStrategy;
-        const metaSegments = [date, time, countInfo.windowsLabel, countInfo.tabsLabel];
-        if (countInfo.groupsLabel) metaSegments.splice(3, 0, countInfo.groupsLabel);
-        if (strategy === 'workspace') {
-          metaSegments.push(getTranslation('desktop_scope_workspace'));
-        }
 
         const dragHandle = document.createElement('button');
         dragHandle.className = 'session-drag-handle';
@@ -3531,9 +3522,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const labelTitle = document.createElement('strong');
         labelTitle.textContent = sessionName;
         labelTitle.title = sessionName;
-        const labelMeta = document.createElement('div');
+        const labelMeta = document.createElement('span');
         labelMeta.className = 'session-meta';
-        renderMetaSegments(labelMeta, metaSegments);
+        renderSessionMeta(labelMeta, normalized, countInfo);
         label.appendChild(labelTitle);
         label.appendChild(labelMeta);
 
@@ -3557,7 +3548,7 @@ document.addEventListener('DOMContentLoaded', () => {
           openAddItemDialog(sessionPayload, index, (updatedSession) => {
             sessionPayload = updatedSession;
             latestSessions[index] = updatedSession;
-            updateSessionLabelMeta(sessionPayload, label);
+            renderSessionMeta(labelMeta, sessionPayload);
             if (previewContainer.classList.contains('is-open')) {
               renderPreview(sessionPayload, previewContainer, removePreviewItem);
             }
@@ -3745,7 +3736,7 @@ document.addEventListener('DOMContentLoaded', () => {
             latestSessions = collection.sessions;
             latestSessionsRevision = collection.revision;
             sessionPayload = normalizeSessionSnapshot(latestSessions[index]);
-            updateSessionLabelMeta(sessionPayload, label);
+            renderSessionMeta(labelMeta, sessionPayload);
             const restoreFocus = document.activeElement === button;
             renderPreview(sessionPayload, previewContainer, removePreviewItem);
 

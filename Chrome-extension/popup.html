@@ -312,6 +312,7 @@
       gap: 0.75rem;
       align-items: center;
       min-width: 0;
+      user-select: none;
     }
 
     .app-icon {
@@ -319,6 +320,7 @@
       height: 48px;
       flex-shrink: 0;
       object-fit: contain;
+      pointer-events: none;
     }
 
     h1 {
@@ -722,15 +724,14 @@
     }
 
     .session-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) auto;
+      align-items: start;
+      column-gap: 0.5rem;
       min-width: 0;
     }
 
     .session-drag-handle {
-      width: 24px;
-      min-width: 24px;
       height: 34px;
       border: 1px solid transparent;
       border-radius: 8px;
@@ -738,20 +739,16 @@
       color: var(--muted-color);
       cursor: grab;
       display: grid;
-      grid-template-columns: repeat(2, 4px);
-      grid-auto-rows: 4px;
+      grid-template-columns: repeat(2, 2px);
+      grid-auto-rows: 2px;
       justify-content: center;
       align-content: center;
-      gap: 4px;
+      gap: 3px;
       padding: 0;
-      margin-top: 0.05rem;
       transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-      flex: 0 0 auto;
     }
 
     .session-drag-handle span {
-      width: 4px;
-      height: 4px;
       border-radius: 50%;
       background: currentColor;
     }
@@ -769,11 +766,13 @@
     }
 
     .session-label {
-      display: block;
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 2 / -1;
+      grid-row: 1;
       cursor: pointer;
       user-select: none;
       color: var(--text-primary);
-      flex: 1;
       min-width: 0;
     }
 
@@ -783,23 +782,33 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      margin-bottom: 0.25rem;
+      line-height: 34px;
     }
 
     .session-meta {
+      grid-column: 1 / -1;
+      display: grid;
+      row-gap: 0.15rem;
       font-size: 0.75rem;
       color: var(--text-secondary);
+    }
+
+    .session-counts {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
+      gap: 0.15rem 0.5rem;
+    }
+
+    .session-counts span {
+      white-space: nowrap;
     }
 
     .session-actions {
+      grid-column: 3;
+      grid-row: 1;
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      flex-shrink: 0;
     }
 
     .restore-btn,
@@ -2109,7 +2118,7 @@
   <div class="popup">
     <header>
       <div class="header-main">
-        <img class="app-icon" src="img-128128.png" width="48" height="48" alt="">
+        <img class="app-icon" src="img-128128.png" width="48" height="48" alt="" draggable="false">
         <div>
           <h1 data-translate="title">Tab Session Saver</h1>
           <p class="subtitle" data-translate="subtitle">Keep your workspaces ready in one click.</p>
