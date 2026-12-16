@@ -28,8 +28,9 @@ const translations = {
     rename_folder_failed_error: "Could not rename the folder. Try again.",
     delete_folder_label: "Delete folder",
     delete_folder_empty_confirm: "Delete folder \"{name}\"?",
-    delete_folder_with_sessions_confirm: "Folder \"{name}\" contains {count} sessions. Delete those sessions too?",
-    delete_folder_keep_sessions_confirm: "Keep the sessions and delete only folder \"{name}\"?",
+    delete_folder_with_sessions_confirm: "Delete folder “{name}”? Sessions in this folder: {count}.",
+    delete_folder_sessions_label: "Also delete the sessions in this folder",
+    delete_session_confirm: "Delete saved session “{name}”?",
     export_session_button: "Export session (JSON)",
     import_drop_hint: "Drop JSON files here to import sessions",
     import_success: "Import successful",
@@ -122,7 +123,9 @@ const translations = {
     add_url_failed: "Unable to add this item.",
     remove_window_button: "Delete window",
     remove_window_confirm: "Delete window {index} from this saved session?",
-    remove_tab_confirm: "Remove this tab from the saved session?",
+    remove_tab_button: "Remove tab",
+    remove_tab_confirm: "Remove “{title}” from this saved session?",
+    remove_last_tab_confirm: "Removing the last tab will also delete the saved session. Continue?",
     auto_save_filter_group_label: "Auto saved session source",
     auto_save_filter_all: "All",
     auto_save_filter_scheduled: "Scheduled",
@@ -200,8 +203,9 @@ const translations = {
     rename_folder_failed_error: "No se pudo renombrar la carpeta. Int\u00E9ntalo de nuevo.",
     delete_folder_label: "Eliminar carpeta",
     delete_folder_empty_confirm: "\u00BFEliminar la carpeta \"{name}\"?",
-    delete_folder_with_sessions_confirm: "La carpeta \"{name}\" contiene {count} sesiones. \u00BFEliminar tambi\u00E9n esas sesiones?",
-    delete_folder_keep_sessions_confirm: "\u00BFConservar las sesiones y eliminar solo la carpeta \"{name}\"?",
+    delete_folder_with_sessions_confirm: "¿Eliminar la carpeta «{name}»? Sesiones en la carpeta: {count}.",
+    delete_folder_sessions_label: "Eliminar también las sesiones de la carpeta",
+    delete_session_confirm: "¿Eliminar la sesión guardada «{name}»?",
     export_session_button: "Exportar sesi\u00f3n (JSON)",
     import_drop_hint: "Suelta archivos JSON aqu\u00ed para importar sesiones",
     import_success: "Importaci\u00f3n completada",
@@ -294,7 +298,9 @@ const translations = {
     add_url_failed: "No se pudo a\u00F1adir este elemento.",
     remove_window_button: "Eliminar ventana",
     remove_window_confirm: "\u00BFEliminar la ventana {index} de esta sesi\u00F3n guardada?",
-    remove_tab_confirm: "\u00BFEliminar esta pesta\u00F1a de la sesi\u00F3n guardada?",
+    remove_tab_button: "Eliminar pestaña",
+    remove_tab_confirm: "¿Eliminar «{title}» de esta sesión guardada?",
+    remove_last_tab_confirm: "Al eliminar la última pestaña, también se eliminará la sesión guardada. ¿Continuar?",
     auto_save_filter_group_label: "Origen de sesiones autom\u00E1ticas",
     auto_save_filter_all: "Todas",
     auto_save_filter_scheduled: "Programadas",
@@ -372,8 +378,9 @@ const translations = {
     rename_folder_failed_error: "Impossibile rinominare la cartella. Riprova.",
     delete_folder_label: "Elimina cartella",
     delete_folder_empty_confirm: "Eliminare la cartella \"{name}\"?",
-    delete_folder_with_sessions_confirm: "La cartella \"{name}\" contiene {count} sessioni. Eliminare anche queste sessioni?",
-    delete_folder_keep_sessions_confirm: "Tenere le sessioni ed eliminare solo la cartella \"{name}\"?",
+    delete_folder_with_sessions_confirm: "Eliminare la cartella «{name}»? Sessioni nella cartella: {count}.",
+    delete_folder_sessions_label: "Elimina anche le sessioni nella cartella",
+    delete_session_confirm: "Eliminare la sessione salvata «{name}»?",
     export_session_button: "Esporta sessione (JSON)",
     import_drop_hint: "Rilascia qui i file JSON per importare le sessioni",
     import_success: "Importazione completata",
@@ -466,7 +473,9 @@ const translations = {
     add_url_failed: "Impossibile aggiungere questo elemento.",
     remove_window_button: "Elimina finestra",
     remove_window_confirm: "Eliminare la finestra {index} da questa sessione salvata?",
-    remove_tab_confirm: "Rimuovere questa scheda dalla sessione salvata?",
+    remove_tab_button: "Rimuovi scheda",
+    remove_tab_confirm: "Rimuovere «{title}» da questa sessione salvata?",
+    remove_last_tab_confirm: "Rimuovendo l’ultima scheda eliminerai anche la sessione salvata. Continuare?",
     auto_save_filter_group_label: "Origine sessioni automatiche",
     auto_save_filter_all: "Tutte",
     auto_save_filter_scheduled: "Programmate",
@@ -544,8 +553,9 @@ const translations = {
     rename_folder_failed_error: "Impossible de renommer le dossier. R\u00E9essayez.",
     delete_folder_label: "Supprimer le dossier",
     delete_folder_empty_confirm: "Supprimer le dossier \"{name}\" ?",
-    delete_folder_with_sessions_confirm: "Le dossier \"{name}\" contient {count} sessions. Supprimer aussi ces sessions ?",
-    delete_folder_keep_sessions_confirm: "Conserver les sessions et supprimer seulement le dossier \"{name}\" ?",
+    delete_folder_with_sessions_confirm: "Supprimer le dossier « {name} » ? Sessions dans ce dossier : {count}.",
+    delete_folder_sessions_label: "Supprimer aussi les sessions du dossier",
+    delete_session_confirm: "Supprimer la session enregistrée « {name} » ?",
     export_session_button: "Exporter la session (JSON)",
     import_drop_hint: "D\u00e9posez les fichiers JSON ici pour importer des sessions",
     import_success: "Importation r\u00e9ussie",
@@ -638,7 +648,9 @@ const translations = {
     add_url_failed: "Impossible d'ajouter cet \u00E9l\u00E9ment.",
     remove_window_button: "Supprimer la fen\u00EAtre",
     remove_window_confirm: "Supprimer la fen\u00EAtre {index} de cette session enregistr\u00E9e ?",
-    remove_tab_confirm: "Supprimer cet onglet de la session enregistr\u00E9e ?",
+    remove_tab_button: "Supprimer l’onglet",
+    remove_tab_confirm: "Supprimer « {title} » de cette session enregistrée ?",
+    remove_last_tab_confirm: "La suppression du dernier onglet supprimera aussi la session enregistrée. Continuer ?",
     auto_save_filter_group_label: "Source des sessions automatiques",
     auto_save_filter_all: "Toutes",
     auto_save_filter_scheduled: "Planifi\u00E9es",
@@ -716,8 +728,9 @@ const translations = {
     rename_folder_failed_error: "Der Ordner konnte nicht umbenannt werden. Versuche es erneut.",
     delete_folder_label: "Ordner l\u00F6schen",
     delete_folder_empty_confirm: "Ordner \"{name}\" l\u00F6schen?",
-    delete_folder_with_sessions_confirm: "Ordner \"{name}\" enth\u00E4lt {count} Sitzungen. Diese Sitzungen ebenfalls l\u00F6schen?",
-    delete_folder_keep_sessions_confirm: "Sitzungen behalten und nur Ordner \"{name}\" l\u00F6schen?",
+    delete_folder_with_sessions_confirm: "Ordner „{name}“ löschen? Sitzungen im Ordner: {count}.",
+    delete_folder_sessions_label: "Auch die Sitzungen im Ordner löschen",
+    delete_session_confirm: "Gespeicherte Sitzung „{name}“ löschen?",
     export_session_button: "Sitzung exportieren (JSON)",
     import_drop_hint: "JSON-Dateien hier ablegen, um Sitzungen zu importieren",
     import_success: "Import erfolgreich",
@@ -810,7 +823,9 @@ const translations = {
     add_url_failed: "Dieses Element konnte nicht hinzugef\u00FCgt werden.",
     remove_window_button: "Fenster l\u00F6schen",
     remove_window_confirm: "Fenster {index} aus dieser gespeicherten Sitzung l\u00F6schen?",
-    remove_tab_confirm: "Diesen Tab aus der gespeicherten Sitzung entfernen?",
+    remove_tab_button: "Tab entfernen",
+    remove_tab_confirm: "„{title}“ aus dieser gespeicherten Sitzung entfernen?",
+    remove_last_tab_confirm: "Wenn du den letzten Tab entfernst, wird auch die gespeicherte Sitzung gelöscht. Fortfahren?",
     auto_save_filter_group_label: "Quelle automatisch gespeicherter Sitzungen",
     auto_save_filter_all: "Alle",
     auto_save_filter_scheduled: "Geplant",
@@ -1002,7 +1017,6 @@ const AUTO_SAVE_GROUP_MODE_NONE = 'none';
 const SESSION_FOLDERS_KEY = 'sessionFolders';
 
 let currentLanguage = 'en';
-let reloadSessions = () => {};
 let latestSessionsRevision;
 let restoreRequestInFlight = false;
 
@@ -1825,7 +1839,7 @@ function updateSessionLabelMeta(sessionPayload, label) {
   return countInfo;
 }
 
-function createPreviewItem(tab, displayIndex, winSnapshot, sessionPayload, index, label, previewContainer) {
+function createPreviewItem(tab, displayIndex, onRemove) {
   const item = document.createElement('div');
   item.className = 'preview-item';
 
@@ -1873,66 +1887,11 @@ function createPreviewItem(tab, displayIndex, winSnapshot, sessionPayload, index
   const removeBtn = document.createElement('button');
   removeBtn.className = 'preview-remove-btn';
   removeBtn.type = 'button';
-  removeBtn.setAttribute('aria-label', 'Remove tab from session');
+  removeBtn.setAttribute('aria-label', getTranslation('remove_tab_button'));
   removeBtn.textContent = '✕';
-
-  // Handler to remove this tab from session data and UI
-  removeBtn.addEventListener('click', (ev) => {
-    try {
-      ev.stopPropagation();
-      const confirmed = confirm(getTranslation('remove_tab_confirm'));
-      if (!confirmed) return;
-
-      const currentWindowIndex = Array.isArray(sessionPayload.windows)
-        ? sessionPayload.windows.indexOf(winSnapshot)
-        : -1;
-      if (currentWindowIndex === -1) return;
-
-      const windowTabsArr = Array.isArray(winSnapshot.tabs) ? winSnapshot.tabs : [];
-      const currentTabIndex = windowTabsArr.indexOf(tab);
-      if (currentTabIndex === -1) return;
-
-      const removedTab = windowTabsArr[currentTabIndex];
-      windowTabsArr.splice(currentTabIndex, 1);
-
-      if (removedTab && removedTab.groupId !== -1) {
-        const windowGroupsArr = Array.isArray(winSnapshot.groups) ? winSnapshot.groups : [];
-        const groupIndex = windowGroupsArr.findIndex(g => g.id === removedTab.groupId);
-        if (groupIndex !== -1) {
-          const remainingTabsInGroup = windowTabsArr.filter(t => t.groupId === removedTab.groupId);
-          if (remainingTabsInGroup.length === 0) {
-            windowGroupsArr.splice(groupIndex, 1);
-          }
-        }
-      }
-
-      if (windowTabsArr.length === 0) {
-        sessionPayload.windows.splice(currentWindowIndex, 1);
-      }
-
-      const countInfo = updateSessionLabelMeta(sessionPayload, label);
-
-      // Persist changes: if no tabs left, delete session; else update session
-      if (countInfo.tabsCount === 0) {
-        chrome.runtime.sendMessage({ action: 'delete_session', index, revision: latestSessionsRevision }, (res) => {
-          if (res && res.success) reloadSessions();
-          else { alert(reportOperationError(chrome.runtime.lastError || res, 'update')); reloadSessions(); }
-        });
-      } else {
-        chrome.runtime.sendMessage({ action: 'update_session', index, session: sessionPayload, revision: latestSessionsRevision }, (res) => {
-          if (chrome.runtime.lastError || !res || !res.success) {
-            console.error('Failed to update session after tab removal', res && res.error);
-            alert(reportOperationError(chrome.runtime.lastError || res, 'update'));
-            reloadSessions();
-            return;
-          }
-          renderPreview(sessionPayload, previewContainer, index, label);
-          reloadSessions();
-        });
-      }
-    } catch (e) {
-      console.error('Error in removeBtn click', e);
-    }
+  removeBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    onRemove(removeBtn, truncatedTitle);
   });
 
   item.appendChild(indexBadge);
@@ -1943,38 +1902,23 @@ function createPreviewItem(tab, displayIndex, winSnapshot, sessionPayload, index
   return item;
 }
 
-function removeWindowFromSavedSession(sessionPayload, windowIndex, index, label, previewContainer) {
-  if (!Array.isArray(sessionPayload?.windows)) return;
-  if (!Number.isInteger(windowIndex) || windowIndex < 0 || windowIndex >= sessionPayload.windows.length) return;
-  if (sessionPayload.windows.length <= 1) return;
-
-  const confirmed = confirm(formatTranslation('remove_window_confirm', { index: windowIndex + 1 }));
-  if (!confirmed) return;
-
-  sessionPayload.windows.splice(windowIndex, 1);
-  const countInfo = updateSessionLabelMeta(sessionPayload, label);
-
-  if (countInfo.tabsCount === 0) {
-    chrome.runtime.sendMessage({ action: 'delete_session', index, revision: latestSessionsRevision }, (res) => {
-      if (res && res.success) reloadSessions();
-      else { alert(reportOperationError(chrome.runtime.lastError || res, 'update')); reloadSessions(); }
-    });
-    return;
+function withoutPreviewItem(session, windowIndex, tabIndex) {
+  const windows = session.windows.slice();
+  const win = windows[windowIndex];
+  if (tabIndex === null || win.tabs.length === 1) {
+    windows.splice(windowIndex, 1);
+  } else {
+    const tabs = win.tabs.slice();
+    const [removed] = tabs.splice(tabIndex, 1);
+    const groups = removed.groupId !== -1 && !tabs.some(tab => tab.groupId === removed.groupId)
+      ? win.groups.filter(group => group.id !== removed.groupId)
+      : win.groups;
+    windows[windowIndex] = { ...win, tabs, groups };
   }
-
-  chrome.runtime.sendMessage({ action: 'update_session', index, session: sessionPayload, revision: latestSessionsRevision }, (res) => {
-    if (chrome.runtime.lastError || !res || !res.success) {
-      console.error('Failed to update session after window removal', res && res.error);
-      alert(reportOperationError(chrome.runtime.lastError || res, 'update'));
-      reloadSessions();
-      return;
-    }
-    renderPreview(sessionPayload, previewContainer, index, label);
-    reloadSessions();
-  });
+  return { ...session, windows };
 }
 
-function renderPreview(sessionPayload, previewContainer, index, label) {
+function renderPreview(sessionPayload, previewContainer, onRemove) {
   previewContainer.replaceChildren();
   const countInfo = describeSessionCounts(sessionPayload);
 
@@ -2064,7 +2008,7 @@ function renderPreview(sessionPayload, previewContainer, index, label) {
       removeWindowBtn.textContent = '\u00D7';
       removeWindowBtn.addEventListener('click', (event) => {
         event.stopPropagation();
-        removeWindowFromSavedSession(sessionPayload, wIndex, index, label, previewContainer);
+        onRemove(wIndex, null, removeWindowBtn);
       });
       windowActions.appendChild(removeWindowBtn);
     }
@@ -2095,12 +2039,11 @@ function renderPreview(sessionPayload, previewContainer, index, label) {
       });
 
       let globalTabIndex = 0;
+      const makeItem = ({ tab, originalIndex }) => createPreviewItem(
+        tab, globalTabIndex++, (button, title) => onRemove(wIndex, originalIndex, button, title)
+      );
 
-      ungroupedTabs.forEach(({ tab }) => {
-        const item = createPreviewItem(tab, globalTabIndex, winSnapshot, sessionPayload, index, label, previewContainer);
-        items.appendChild(item);
-        globalTabIndex++;
-      });
+      ungroupedTabs.forEach(item => items.appendChild(makeItem(item)));
 
       windowGroups.forEach(group => {
         const groupTabs = groupedTabs.get(group.id) || [];
@@ -2119,11 +2062,7 @@ function renderPreview(sessionPayload, previewContainer, index, label) {
 
           const groupContainer = document.createElement('div');
           groupContainer.className = 'preview-group';
-          groupTabs.forEach(({ tab }) => {
-            const item = createPreviewItem(tab, globalTabIndex, winSnapshot, sessionPayload, index, label, previewContainer);
-            groupContainer.appendChild(item);
-            globalTabIndex++;
-          });
+          groupTabs.forEach(item => groupContainer.appendChild(makeItem(item)));
           items.appendChild(groupContainer);
         }
       });
@@ -2328,6 +2267,44 @@ function closeAllMenus(options = {}) {
   });
 }
 
+function setupDeleteDialog(dialog) {
+  const prompt = dialog.querySelector('#delete-prompt');
+  const confirmButton = dialog.querySelector('#delete-confirm');
+  const cancelButton = dialog.querySelector('#delete-cancel');
+  const folderOption = dialog.querySelector('#delete-folder-option');
+  const deleteSessions = dialog.querySelector('#delete-folder-sessions');
+  let resolveDecision;
+
+  // A click reaching the document would collapse the open preview.
+  dialog.addEventListener('click', event => event.stopPropagation());
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      (event.key === 'ArrowLeft' ? confirmButton : cancelButton).focus();
+    }
+  });
+
+  // Resolve before focus returns to the opener. A queued close event can
+  // otherwise arrive after the next confirmation is already open.
+  dialog.addEventListener('submit', event => {
+    event.preventDefault();
+    const confirmed = event.submitter === confirmButton;
+    resolveDecision(confirmed && { deleteSessions: !folderOption.hidden && deleteSessions.checked });
+    dialog.close();
+  });
+  dialog.addEventListener('cancel', () => resolveDecision(false));
+
+  return function confirmDeletion(message, showFolderOption = false) {
+    prompt.textContent = message;
+    folderOption.hidden = !showFolderOption;
+    deleteSessions.checked = false;
+    return new Promise(resolve => {
+      resolveDecision = resolve;
+      dialog.showModal();
+    });
+  };
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const accentSelect = document.getElementById('accentColor');
   const darkToggle = document.getElementById('darkMode');
@@ -2358,6 +2335,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const cloudSyncPullBtn = document.getElementById('cloudSyncPull');
   const cloudSyncDisconnectBtn = document.getElementById('cloudSyncDisconnect');
   const cloudSyncStatus = document.getElementById('cloudSyncStatus');
+  const deleteDialog = document.getElementById('delete-dialog');
+  const confirmDeletion = deleteDialog && setupDeleteDialog(deleteDialog);
   const addItemDialog = document.getElementById('add-item-dialog');
   const addItemForm = document.getElementById('add-item-form');
   const addItemInput = document.getElementById('add-item-input');
@@ -3318,6 +3297,7 @@ document.addEventListener('DOMContentLoaded', () => {
       event.preventDefault();
       event.stopPropagation();
       closeAllMenus();
+      menuBtn.focus();
       handleDeleteFolder(folder.id);
     });
     menu.appendChild(renameBtn);
@@ -3362,14 +3342,17 @@ document.addEventListener('DOMContentLoaded', () => {
     return latestSessions.filter((session) => getSessionFolderId(session) === folderId).length;
   }
 
-  function handleDeleteFolder(folderId) {
+  async function handleDeleteFolder(folderId) {
     const folder = getFolderById(folderId);
     if (!folder) return;
 
-    const folderSessionCount = getFolderSessionCount(folder.id);
-    if (folderSessionCount === 0) {
-      const confirmed = confirm(formatTranslation('delete_folder_empty_confirm', { name: folder.name }));
-      if (!confirmed) return;
+    const count = getFolderSessionCount(folder.id);
+    const message = formatTranslation(count ? 'delete_folder_with_sessions_confirm' : 'delete_folder_empty_confirm', {
+      name: folder.name, count
+    });
+    const result = await confirmDeletion(message, count > 0);
+    if (!result || getFolderById(folderId) !== folder) return;
+    if (!count) {
       persistFolderCollection(
         sessionFolders.filter((candidate) => candidate.id !== folder.id),
         'delete_session_folder'
@@ -3377,21 +3360,10 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const deleteSessions = confirm(formatTranslation('delete_folder_with_sessions_confirm', {
-      name: folder.name,
-      count: folderSessionCount
-    }));
-    let nextSessions = [];
-
-    if (deleteSessions) {
-      nextSessions = latestSessions.filter((session) => getSessionFolderId(session) !== folder.id);
-    } else {
-      const keepSessions = confirm(formatTranslation('delete_folder_keep_sessions_confirm', { name: folder.name }));
-      if (!keepSessions) return;
-      nextSessions = latestSessions.map((session) =>
-        getSessionFolderId(session) === folder.id ? setSessionFolder(session, null) : session
-      );
-    }
+    const { deleteSessions } = result;
+    const nextSessions = deleteSessions
+      ? latestSessions.filter(session => getSessionFolderId(session) !== folder.id)
+      : latestSessions.map(session => getSessionFolderId(session) === folder.id ? setSessionFolder(session, null) : session);
 
     persistFolderAndSessionChanges(
       sessionFolders.filter((candidate) => candidate.id !== folder.id),
@@ -3587,7 +3559,7 @@ document.addEventListener('DOMContentLoaded', () => {
             latestSessions[index] = updatedSession;
             updateSessionLabelMeta(sessionPayload, label);
             if (previewContainer.classList.contains('is-open')) {
-              renderPreview(sessionPayload, previewContainer, index, label);
+              renderPreview(sessionPayload, previewContainer, removePreviewItem);
             }
           });
         });
@@ -3601,8 +3573,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const deleteBtn = document.createElement('button');
         deleteBtn.textContent = getTranslation('delete_button');
-        deleteBtn.addEventListener('click', () => {
+        deleteBtn.addEventListener('click', async () => {
           closeAllMenus();
+          menuBtn.focus();
+          const confirmed = await confirmDeletion(formatTranslation('delete_session_confirm', { name: sessionName }));
+          if (!confirmed || !entry.isConnected) return;
           chrome.runtime.sendMessage({ action: 'delete_session', index, revision: latestSessionsRevision }, (res) => {
             if (res && res.success) loadSessions();
             else alert(reportOperationError(chrome.runtime.lastError || res, 'update'));
@@ -3737,6 +3712,56 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
 
+        let savingRemoval = false;
+        async function removePreviewItem(windowIndex, tabIndex, button, title) {
+          if (savingRemoval) return;
+          const updated = withoutPreviewItem(sessionPayload, windowIndex, tabIndex);
+          const isEmpty = computeSessionCounts(updated).tabsCount === 0;
+          const isWindow = tabIndex === null;
+          const message = isWindow
+            ? formatTranslation('remove_window_confirm', { index: windowIndex + 1 })
+            : isEmpty ? getTranslation('remove_last_tab_confirm')
+            : formatTranslation('remove_tab_confirm', { title });
+          if (!await confirmDeletion(message) || !button.isConnected) return;
+
+          savingRemoval = true;
+          const revision = latestSessionsRevision;
+          const selector = isWindow ? '.preview-window-remove-btn' : '.preview-remove-btn';
+          const position = Array.from(previewContainer.querySelectorAll(selector)).indexOf(button);
+          try {
+            if (isEmpty) {
+              await sendRuntimeMessage({ action: 'delete_session', index, revision });
+              loadSessions();
+              return;
+            }
+
+            await sendRuntimeMessage({ action: 'update_session', index, session: updated, revision });
+            const collection = await loadSessionsFromStorageWithRetry();
+            // Quota cleanup or another write can shift session indexes.
+            if (!entry.isConnected || collection.revision !== revision + 1 || collection.sessions.length !== latestSessions.length) {
+              loadSessions();
+              return;
+            }
+            latestSessions = collection.sessions;
+            latestSessionsRevision = collection.revision;
+            sessionPayload = normalizeSessionSnapshot(latestSessions[index]);
+            updateSessionLabelMeta(sessionPayload, label);
+            const restoreFocus = document.activeElement === button;
+            renderPreview(sessionPayload, previewContainer, removePreviewItem);
+
+            if (!restoreFocus) return;
+            const buttons = previewContainer.querySelectorAll(selector);
+            const next = buttons[position] || buttons[position - 1] || label;
+            next.focus({ preventScroll: true });
+            next.scrollIntoView({ block: 'nearest' });
+          } catch (error) {
+            alert(reportOperationError(error, 'update'));
+            loadSessions();
+          } finally {
+            savingRemoval = false;
+          }
+        }
+
         const togglePreview = () => {
           try {
             const isOpen = previewContainer.classList.contains('is-open');
@@ -3748,7 +3773,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
               resetPreviewStates();
               if (previewContainer.dataset.rendered !== 'true') {
-                renderPreview(sessionPayload, previewContainer, index, label);
+                renderPreview(sessionPayload, previewContainer, removePreviewItem);
               }
               previewContainer.classList.add('is-open');
               previewContainer.style.display = 'block';
@@ -3789,8 +3814,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-
-  reloadSessions = loadSessions;
 
   // Carica impostazioni salvate
   function restoreSettings() {

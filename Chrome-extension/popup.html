@@ -1042,6 +1042,31 @@
       opacity: 0.55;
     }
 
+    #delete-prompt {
+      overflow-wrap: anywhere;
+    }
+
+    #delete-folder-option[hidden] {
+      display: none;
+    }
+
+    #delete-confirm {
+      color: #fff;
+      background: #b42318;
+      border-color: #b42318;
+    }
+
+    #delete-confirm:hover {
+      background: #941b13;
+    }
+
+    #delete-dialog button:focus,
+    .preview-remove-btn:focus-visible,
+    .preview-window-remove-btn:focus-visible {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 2px;
+    }
+
     .preview-container {
       display: none;
       margin-top: 0.75rem;
@@ -1253,7 +1278,6 @@
       background: color-mix(in srgb, #ef4444 10%, var(--surface));
       border-color: color-mix(in srgb, #ef4444 28%, var(--border-color));
       color: #b91c1c;
-      outline: none;
     }
 
     .preview-item:hover {
@@ -2179,6 +2203,20 @@
       <div class="add-item-actions">
         <button id="add-item-cancel" type="button" data-translate="add_item_cancel_button">Cancel</button>
         <button id="add-item-submit" type="submit" data-translate="add_session_item_button">Add a new item</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" class="add-item-dialog" aria-labelledby="delete-title" aria-describedby="delete-prompt">
+    <form method="dialog" class="add-item-form">
+      <h2 id="delete-title" data-translate="delete_button">Delete</h2>
+      <p id="delete-prompt" class="add-item-description"></p>
+      <label id="delete-folder-option" class="add-item-destination" hidden>
+        <input id="delete-folder-sessions" type="checkbox">
+        <span data-translate="delete_folder_sessions_label">Also delete the sessions in this folder</span>
+      </label>
+      <div class="add-item-actions">
+        <button id="delete-confirm" data-translate="delete_button">Delete</button>
+        <button id="delete-cancel" data-translate="add_item_cancel_button" autofocus>Cancel</button>
       </div>
     </form>
   </dialog>

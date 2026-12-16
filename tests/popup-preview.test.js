@@ -28,11 +28,10 @@ function loadPopupBindings() {
     window: {}
   });
 
-  vm.runInContext(
-    `${source}\n;globalThis.__popupTest = { bindSessionPreviewToggle, renderPreview };`,
-    context
-  );
-  return context.__popupTest;
+  vm.runInContext(source, context);
+  const start = source.indexOf('  function renderSessionList(');
+  vm.runInContext(source.slice(start, source.indexOf('  function loadSessions()', start)), context);
+  return context;
 }
 
 function createEventTarget() {
@@ -58,6 +57,9 @@ function createElement(tagName) {
     style: {},
     textContent: '',
     parentNode: null,
+    isConnected: true,
+    focus() { element.focused = true; },
+    scrollIntoView() {},
     eventListeners: new Map(),
     appendChild(child) {
       child.parentNode = element;
@@ -89,6 +91,9 @@ function createElement(tagName) {
     },
     querySelector(selector) {
       return findElement(element, selector);
+    },
+    querySelectorAll(selector) {
+      return findAllElements(element, child => child.classList.contains(selector.slice(1)));
     },
     get className() {
       return Array.from(classNames).join(' ');
@@ -201,7 +206,6 @@ test('restore, menu, and expanded preview clicks do not toggle the card', () => 
 test('preview header omits redundant full-session restore and aligns count summary', () => {
   const { renderPreview } = loadPopupBindings();
   const previewContainer = createElement('div');
-  const label = createElement('span');
   const sessionPayload = {
     timestamp: '2026-06-30T10:00:00.000Z',
     windows: [
@@ -215,7 +219,7 @@ test('preview header omits redundant full-session restore and aligns count summa
     ]
   };
 
-  renderPreview(sessionPayload, previewContainer, 0, label);
+  renderPreview(sessionPayload, previewContainer);
 
   const previewHeader = previewContainer.querySelector('.preview-header');
   const titleWrap = previewContainer.querySelector('.preview-header-title');
@@ -234,7 +238,6 @@ test('preview header omits redundant full-session restore and aligns count summa
 test('multi-window preview exposes a confirmed remove-window control', () => {
   const { renderPreview } = loadPopupBindings();
   const previewContainer = createElement('div');
-  const label = createElement('span');
   const sessionPayload = {
     timestamp: '2026-06-30T10:00:00.000Z',
     windows: [
@@ -249,7 +252,7 @@ test('multi-window preview exposes a confirmed remove-window control', () => {
     ]
   };
 
-  renderPreview(sessionPayload, previewContainer, 0, label);
+  renderPreview(sessionPayload, previewContainer);
 
   const removeWindowButtons = findAllElements(
     previewContainer,
@@ -258,4 +261,95 @@ test('multi-window preview exposes a confirmed remove-window control', () => {
 
   assert.equal(removeWindowButtons.length, 2);
   assert.equal(removeWindowButtons[0].getAttribute('aria-label'), 'Delete window');
+});
+
+test('delete dialog starts on Cancel, supports arrow selection and isolates clicks from the session list', async () => {
+  const { setupDeleteDialog } = loadPopupBindings();
+  const html = fs.readFileSync(path.join(__dirname, '../Chrome-extension/popup.html'), 'utf8');
+  assert.match(html, /id="delete-cancel"[^>]*autofocus/);
+  let focused;
+  const dialog = createEventTarget();
+  const controls = {};
+  dialog.querySelector = id => controls[id] = { focus() { focused = this; } };
+  dialog.showModal = () => controls['#delete-cancel'].focus();
+  dialog.close = () => {};
+  const ask = setupDeleteDialog(dialog);
+  const key = key => dialog.dispatch('keydown', { key, preventDefault() {} });
+  const submit = () => dialog.dispatch('submit', { submitter: focused, preventDefault() {} });
+  let stopped = false;
+  dialog.dispatch('click', { stopPropagation() { stopped = true; } });
+  assert.ok(stopped);
+
+  const first = ask('Delete?');
+  assert.equal(focused, controls['#delete-cancel']);
+  key('ArrowLeft');
+  assert.equal(focused, controls['#delete-confirm']);
+  key('ArrowRight');
+  submit();
+  const second = ask('Delete folder?', true);
+  key('ArrowLeft');
+  submit();
+  assert.equal(await first, false);
+  assert.equal((await second).deleteSessions, false);
+  const third = ask('Delete?');
+  dialog.dispatch('cancel');
+  assert.equal(await third, false);
+});
+
+test('consecutive preview removals preserve the open card, focus, group membership and storage revision', async () => {
+  const ctx = loadPopupBindings();
+  const list = createElement('div');
+  ctx.document.getElementById = id => id === 'sessions' ? list : createElement('div');
+  const tab = (title, groupId = -1) => ({ title, url: `https://${title}.test/`, groupId });
+  const original = { name: 'Work', windows: [
+    { tabs: [tab('one', 5), tab('two'), tab('three', 5)], groups: [{ id: 5, title: 'Group' }] },
+    { tabs: [tab('four')] }, { tabs: [tab('five')] }
+  ] };
+  let stored = [original];
+  let revision = 7;
+  let reloads = 0;
+  let confirmed = false;
+  const messages = [];
+  Object.assign(ctx, {
+    latestSessions: stored, sessionFolders: [], activeSessionCategory: 'manual',
+    confirmDeletion: async () => confirmed,
+    loadSessions() { reloads++; },
+    async sendRuntimeMessage(message) {
+      messages.push(message);
+      stored = message.action === 'delete_session' ? [] : [message.session];
+      revision++;
+    },
+    async loadSessionsFromStorageWithRetry() { return { sessions: stored, revision }; }
+  });
+  vm.runInContext('latestSessionsRevision = 7', ctx);
+  ctx.renderSessionList(stored);
+  list.querySelector('.session-entry').eventListeners.get('click')({});
+  const preview = list.querySelector('.preview-container');
+  async function remove(selector, index) {
+    const button = preview.querySelectorAll(selector)[index];
+    ctx.document.activeElement = button;
+    button.eventListeners.get('click')({ stopPropagation() {} });
+    await new Promise(resolve => setImmediate(resolve));
+  }
+
+  await remove('.preview-remove-btn', 1);
+  assert.equal(messages.length, 0);
+  confirmed = true;
+  await remove('.preview-remove-btn', 1);
+  assert.equal(stored[0].windows[0].tabs.map(t => t.title).join(','), 'two,three');
+  assert.equal(stored[0].windows[0].groups.length, 1);
+  assert.ok(preview.querySelectorAll('.preview-remove-btn')[1].focused);
+  await remove('.preview-remove-btn', 1);
+  assert.equal(stored[0].windows[0].groups.length, 0);
+  await remove('.preview-window-remove-btn', 1);
+  assert.ok(preview.querySelectorAll('.preview-window-remove-btn')[1].focused);
+  await remove('.preview-window-remove-btn', 1);
+  assert.equal(reloads, 0);
+  assert.ok(preview.classList.contains('is-open'));
+  assert.equal(preview.querySelector('.preview-count-summary').textContent, '1 tab • 1 window');
+  assert.equal(original.windows[0].tabs.length, 3);
+  await remove('.preview-remove-btn', 0);
+  assert.equal(reloads, 1);
+  assert.equal(messages.at(-1).action, 'delete_session');
+  assert.deepEqual(messages.map(message => message.revision), [7, 8, 9, 10, 11]);
 });
