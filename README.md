@@ -13,7 +13,7 @@ Save, restore, and manage your Chrome tab sessions — stored locally, no accoun
 </p>
 
 <p>
-  <img alt="Version" src="https://img.shields.io/badge/version-8.2.0-111827?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/version-8.3.0-111827?style=flat-square" />
   <img alt="Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-34A853?style=flat-square&logo=googlechrome&logoColor=white" />
   <img alt="License AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-F97316?style=flat-square" />
 </p>
@@ -170,6 +170,12 @@ tabs-session-saver/
 
 <details>
 <summary>View full changelog</summary>
+
+### 8.3.0
+
+- Saved sessions show the date and time together, with window and tab counts on the next line.
+- Smaller dots on the drag handle keep the same grab area for reordering sessions.
+- The extension logo stays in place when dragged in the popup, settings and welcome page.
 
 ### 8.2.0
 
